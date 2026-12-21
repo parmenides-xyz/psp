@@ -69,6 +69,8 @@ jobs:
           echo "$HOME/.sp1/bin" >> $GITHUB_PATH
 
       - name: "Install SP1 toolchain"
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
         run: |
           sp1up -v v6.10.0
 
@@ -101,6 +103,8 @@ jobs:
           echo "$HOME/.sp1/bin" >> $GITHUB_PATH
 
       - name: "Install SP1 toolchain"
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
         run: |
           sp1up -v v6.10.0
 
