@@ -28,4 +28,11 @@ serde_json.workspace = true
 pluck.workspace = true
 
 [features]
+default = ["backend-rsdd"]
+backend-rsdd = ["psp-client-executor/backend-rsdd"]
+backend-oxidd = ["psp-client-executor/backend-oxidd"]
+backend-cudd = ["psp-client-executor/backend-cudd"]
+backend-sylvan = ["psp-client-executor/backend-sylvan"]
+rsdd-lru = ["backend-rsdd", "psp-client-executor/rsdd-lru"]
+rsdd-std-hash = ["backend-rsdd", "psp-client-executor/rsdd-std-hash"]
 cuda = ["sp1-sdk/cuda"]

@@ -17,3 +17,12 @@ pluck.workspace = true
 
 # workspace
 psp-primitives.workspace = true
+
+[features]
+default = ["backend-rsdd"]
+backend-rsdd = ["pluck/backend-rsdd"]
+backend-oxidd = ["pluck/backend-oxidd"]
+backend-cudd = ["pluck/backend-cudd"]
+backend-sylvan = ["pluck/backend-sylvan"]
+rsdd-lru = ["backend-rsdd", "pluck/rsdd-lru"]
+rsdd-std-hash = ["backend-rsdd", "pluck/rsdd-std-hash"]

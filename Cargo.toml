@@ -38,11 +38,11 @@ rayon = "1.10.0"
 rlp = "0.5.2"
 
 # workspace
-psp-client-executor = { path = "./crates/executor/client" }
-psp-host-executor = { path = "./crates/executor/host" }
+psp-client-executor = { path = "./crates/executor/client", default-features = false }
+psp-host-executor = { path = "./crates/executor/host", default-features = false }
 psp-primitives = { path = "./crates/primitives" }
 
-pluck = { git = "https://github.com/parmenides-xyz/psp-pluck", rev = "f984f19919222e0e69c35fde541d09b6b46f5ef0" }
+pluck = { git = "https://github.com/parmenides-xyz/psp-pluck", rev = "6338d408902612befc971953d85fff8e031203b8", default-features = false }
 
 
 # sp1

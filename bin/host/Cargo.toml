@@ -29,6 +29,13 @@ thousands = "0.2.0"
 madato = { version = "0.7.0", default-features = false }
 
 [features]
+default = ["backend-rsdd"]
+backend-rsdd = ["psp-host-executor/backend-rsdd", "psp-client-executor/backend-rsdd"]
+backend-oxidd = ["psp-host-executor/backend-oxidd", "psp-client-executor/backend-oxidd"]
+backend-cudd = ["psp-host-executor/backend-cudd", "psp-client-executor/backend-cudd"]
+backend-sylvan = ["psp-host-executor/backend-sylvan", "psp-client-executor/backend-sylvan"]
+rsdd-lru = ["backend-rsdd", "psp-host-executor/rsdd-lru", "psp-client-executor/rsdd-lru"]
+rsdd-std-hash = ["backend-rsdd", "psp-host-executor/rsdd-std-hash", "psp-client-executor/rsdd-std-hash"]
 cycle-tracking = ["sp1-sdk/profiling"]
 
 [build-dependencies]

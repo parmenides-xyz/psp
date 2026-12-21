@@ -186,6 +186,15 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "107d767ae7f210ff0fc54d5c3a5b82d419af40bac5d038cc0a8a85c1c9720d0c"
 
 [[package]]
+name = "autotools"
+version = "0.2.7"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "ef941527c41b0fc0dd48511a8154cd5fc7e29200a0ff8b7203c5d777dbc795cf"
+dependencies = [
+ "cc",
+]
+
+[[package]]
 name = "axum"
 version = "0.8.9"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -499,6 +508,15 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "e0921b3876b3a1df8a1c9f912e7f94342458022c2e84288015893d83c4d62a79"
 
 [[package]]
+name = "cmake"
+version = "0.1.58"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "c0f78a02292a74a88ac736019ab962ece0bc380e3f977bf72e376c5d78ff0678"
+dependencies = [
+ "cc",
+]
+
+[[package]]
 name = "colorchoice"
 version = "1.0.6"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -726,6 +744,16 @@ dependencies = [
 ]
 
 [[package]]
+name = "cudd-sys"
+version = "1.1.2-alpha.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "4c6d85ca7d94bdbb2d62ba26cada6adf44c37594f24da20d061a528090306845"
+dependencies = [
+ "autotools",
+ "libc",
+]
+
+[[package]]
 name = "curve25519-dalek"
 version = "4.1.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -944,6 +972,15 @@ dependencies = [
  "proc-macro2",
  "quote",
  "syn 3.0.10",
+]
+
+[[package]]
+name = "document-features"
+version = "0.2.12"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "d4b8a88685455ed29a21542a33abd9cb6510b6b129abadabdcef0f4c55bc8f61"
+dependencies = [
+ "litrs",
 ]
 
 [[package]]
@@ -1640,6 +1677,17 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "62d75c6c4b2ce8385bdbe2bd2355b3df6a50f75d42b18d460d05c6e094c025b3"
 
 [[package]]
+name = "hugealloc"
+version = "0.1.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "542733215a252c27c674e5d875a910d7de509cb74123d0bdbaa050f871ec84c2"
+dependencies = [
+ "allocator-api2",
+ "libc",
+ "sptr",
+]
+
+[[package]]
 name = "hyper"
 version = "1.13.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -2031,6 +2079,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "linear-hashtbl"
+version = "0.1.4"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "b11269ceb6867559e0fce487ff8148933040c7ac091ee4ecc904821f1db1e0fa"
+dependencies = [
+ "allocator-api2",
+]
+
+[[package]]
 name = "linked-hash-map"
 version = "0.5.6"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -2050,6 +2107,12 @@ name = "litemap"
 version = "0.8.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "47d9d19d1d6efa0109d2f65ff4c85cddd50bd572e5a00127ab10987290bcefae"
+
+[[package]]
+name = "litrs"
+version = "1.1.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "02b614978e47ce529faee66579f2b2fe19c94aa96d910a6a9a8043b2b02d8175"
 
 [[package]]
 name = "lock_api"
@@ -2259,6 +2322,12 @@ dependencies = [
  "quote",
  "syn 2.0.119",
 ]
+
+[[package]]
+name = "nanorand"
+version = "0.8.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "6e3d189da485332e96ba8a5ef646a311871abd7915bf06ac848a9117f19cf6e4"
 
 [[package]]
 name = "nom"
@@ -2496,6 +2565,161 @@ dependencies = [
  "num-traits",
  "rand 0.8.8",
  "serde",
+]
+
+[[package]]
+name = "oxidd"
+version = "0.12.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "b7c5205221faa9380fe2c668ca98921370683fe6ecde1645fbe01b1b4b9d688a"
+dependencies = [
+ "cfg-if",
+ "derive-where",
+ "document-features",
+ "oxidd-cache",
+ "oxidd-core",
+ "oxidd-derive",
+ "oxidd-dump",
+ "oxidd-manager-index",
+ "oxidd-reorder",
+ "oxidd-rules-bdd",
+ "oxidd-rules-mtbdd",
+ "oxidd-rules-tdd",
+ "oxidd-rules-zbdd",
+ "rustc-hash 1.1.0",
+]
+
+[[package]]
+name = "oxidd-cache"
+version = "0.12.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "6d79142dd0b19876c3ae3c40841322cfcbb90ddda7316be9c5bad3157cb6f144"
+dependencies = [
+ "allocator-api2",
+ "document-features",
+ "hugealloc",
+ "oxidd-core",
+ "parking_lot",
+]
+
+[[package]]
+name = "oxidd-core"
+version = "0.12.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "e1a056ccd6e86c988633af4993c6ab77e100a5c888f9ecbf66c68167ebc05dc5"
+dependencies = [
+ "dashu-int",
+ "nanorand",
+]
+
+[[package]]
+name = "oxidd-derive"
+version = "0.12.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "ee89e565095689da551bee305ccd4a5c9ba0e9d68ebde1831efd8465c23dcab5"
+dependencies = [
+ "proc-macro-error",
+ "proc-macro2",
+ "quote",
+ "syn 2.0.119",
+]
+
+[[package]]
+name = "oxidd-dump"
+version = "0.7.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "c0a22643c689e7c2280e079ce34333128847376daa3c9940c8cfb56ad6de1edd"
+dependencies = [
+ "document-features",
+ "fixedbitset 0.5.9",
+ "memchr",
+ "oxidd-core",
+ "oxidd-derive",
+ "rustc-hash 1.1.0",
+]
+
+[[package]]
+name = "oxidd-manager-index"
+version = "0.12.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "216b8a572b99cfe9c5f4b3c9faca4e47bcc23abac1bbc1b1be12d02901849192"
+dependencies = [
+ "allocator-api2",
+ "crossbeam-utils",
+ "derive-where",
+ "fixedbitset 0.5.9",
+ "hugealloc",
+ "linear-hashtbl",
+ "oxidd-core",
+ "parking_lot",
+ "rayon",
+ "rustc-hash 1.1.0",
+ "scopeguard",
+]
+
+[[package]]
+name = "oxidd-reorder"
+version = "0.7.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "ac0f8ae604558c26fb8e5ce871f243618c88d20a8c1b3dcb5483e93edea735b1"
+dependencies = [
+ "fixedbitset 0.5.9",
+ "oxidd-core",
+ "parking_lot",
+ "rayon",
+ "scopeguard",
+ "smallvec",
+]
+
+[[package]]
+name = "oxidd-rules-bdd"
+version = "0.12.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "f56a9342cede7d5c22a5226232fc2f97467f8e53048057f9361d43575f216fcb"
+dependencies = [
+ "document-features",
+ "fixedbitset 0.5.9",
+ "oxidd-core",
+ "oxidd-derive",
+ "oxidd-dump",
+]
+
+[[package]]
+name = "oxidd-rules-mtbdd"
+version = "0.7.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "a707edb85de2e589fd7cafd2da6742b0ba0a706cf70d929dd562f553b036ecfe"
+dependencies = [
+ "document-features",
+ "fixedbitset 0.5.9",
+ "oxidd-core",
+ "oxidd-derive",
+ "oxidd-dump",
+]
+
+[[package]]
+name = "oxidd-rules-tdd"
+version = "0.7.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "4952f7a1f6eb1765d4f33f749df003f7563f0de247bf943d6997d501756a3ff9"
+dependencies = [
+ "document-features",
+ "oxidd-core",
+ "oxidd-derive",
+ "oxidd-dump",
+]
+
+[[package]]
+name = "oxidd-rules-zbdd"
+version = "0.12.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "4720f6b826212034da432eb47cfc006ae1c48e3f4098232cf3b868e790856c46"
+dependencies = [
+ "document-features",
+ "fixedbitset 0.5.9",
+ "oxidd-core",
+ "oxidd-derive",
+ "oxidd-dump",
 ]
 
 [[package]]
@@ -2914,21 +3138,24 @@ dependencies = [
 [[package]]
 name = "pluck"
 version = "0.1.0"
-source = "git+https://github.com/parmenides-xyz/psp-pluck?rev=f984f19919222e0e69c35fde541d09b6b46f5ef0#f984f19919222e0e69c35fde541d09b6b46f5ef0"
+source = "git+https://github.com/parmenides-xyz/psp-pluck?rev=6338d408902612befc971953d85fff8e031203b8#6338d408902612befc971953d85fff8e031203b8"
 dependencies = [
  "console_error_panic_hook",
+ "cudd-sys",
  "getrandom 0.2.17",
  "indenter",
  "itertools 0.14.0",
  "nalgebra",
  "num-traits",
  "ordered-float 5.5.1",
+ "oxidd",
  "rand 0.8.8",
  "rand_distr",
  "rsdd",
  "serde",
  "serde-wasm-bindgen 0.6.5",
  "serde_json",
+ "sylvan-sys",
  "wasm-bindgen",
 ]
 
@@ -3057,6 +3284,29 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "e67ba7e9b2b56446f1d419b1d807906278ffa1a658a8a5d8a39dcb1f5a78614f"
 dependencies = [
  "toml_edit 0.25.22+spec-1.1.0",
+]
+
+[[package]]
+name = "proc-macro-error"
+version = "1.0.4"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "da25490ff9892aab3fcf7c36f08cfb902dd3e71ca0f9f9517bea02a73a5ce38c"
+dependencies = [
+ "proc-macro-error-attr",
+ "proc-macro2",
+ "quote",
+ "version_check",
+]
+
+[[package]]
+name = "proc-macro-error-attr"
+version = "1.0.4"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "a1be40180e52ecc98ad80b184934baf3d0d29f979574e439af5a55274b35f869"
+dependencies = [
+ "proc-macro2",
+ "quote",
+ "version_check",
 ]
 
 [[package]]
@@ -3541,7 +3791,7 @@ dependencies = [
 [[package]]
 name = "rsdd"
 version = "0.1.0"
-source = "git+https://github.com/parmenides-xyz/psp-pluck?rev=f984f19919222e0e69c35fde541d09b6b46f5ef0#f984f19919222e0e69c35fde541d09b6b46f5ef0"
+source = "git+https://github.com/parmenides-xyz/psp-pluck?rev=6338d408902612befc971953d85fff8e031203b8#6338d408902612befc971953d85fff8e031203b8"
 dependencies = [
  "bit-set",
  "bumpalo",
@@ -4977,6 +5227,12 @@ dependencies = [
 ]
 
 [[package]]
+name = "sptr"
+version = "0.3.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "3b9b39299b249ad65f3b7e96443bad61c02ca5cd3589f46cb6d610a0fd6c0d6a"
+
+[[package]]
 name = "stable_deref_trait"
 version = "1.2.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -5075,6 +5331,16 @@ name = "subtle"
 version = "2.6.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "13c2bddecc57b384dee18652358fb23172facb8a2c51ccc10d74c157bdea3292"
+
+[[package]]
+name = "sylvan-sys"
+version = "1.1.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "6199a937c971cf380984d78fdb390670bcdc415ea9102df14ea99604bd6c6034"
+dependencies = [
+ "cmake",
+ "libc",
+]
 
 [[package]]
 name = "syn"
