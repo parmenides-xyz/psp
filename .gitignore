@@ -1,0 +1,23 @@
+# Cargo build
+**/target
+
+# Cargo config
+.cargo
+
+# MacOS nuisances
+.DS_Store
+
+# Proofs
+latest_proof.json
+
+# Env
+.env
+
+# SP1 ELF files
+elf
+
+**.csv
+cycle_stats.json
+
+input/
+.vscode

@@ -1,0 +1,60 @@
+[workspace]
+members = [
+    "bin/host",
+    "crates/executor/client",
+    "crates/executor/host",
+    "crates/primitives",
+]
+exclude = []
+resolver = "2"
+
+[workspace.package]
+edition = "2021"
+license = "MIT"
+publish = false
+repository = "https://github.com/parmenides-xyz/psp"
+homepage = "https://github.com/parmenides-xyz/psp"
+exclude = ["**/target"]
+version = "0.1.0"
+
+[workspace.dependencies]
+tempfile = "3"
+tracing = { version = "0.1.40", default-features = false }
+cfg-if = "1.0.0"
+spin = { version = "0.9.8", features = ["mutex"] }
+async-trait = "0.1.80"
+tokio = { version = "1.21", default-features = false, features = [
+    "rt",
+    "rt-multi-thread",
+] }
+reqwest = "0.12.9"
+serde_json = "1.0.94"
+serde = { version = "1.0", default-features = false, features = ["derive"] }
+futures = "0.3"
+url = "2.3"
+thiserror = "1.0.61"
+hex-literal = "0.4.1"
+rayon = "1.10.0"
+rlp = "0.5.2"
+
+# workspace
+psp-client-executor = { path = "./crates/executor/client" }
+psp-host-executor = { path = "./crates/executor/host" }
+psp-primitives = { path = "./crates/primitives" }
+
+pluck = { git = "https://github.com/parmenides-xyz/psp-pluck", rev = "f984f19919222e0e69c35fde541d09b6b46f5ef0" }
+
+
+# sp1
+sp1-build = "=6.10.0"
+# Only needed by bin/host for `SyscallCode` (the per-syscall CSV columns); not re-exported by
+# sp1-sdk. The `bigint-rug` (GMP) acceleration lives on `sp1-sdk` below so every binary gets it.
+sp1-core-executor = "=6.10.0"
+sp1-sdk = { version = "=6.10.0", features = ["bigint-rug"] }
+
+[workspace.lints]
+rust.missing_debug_implementations = "warn"
+rust.unreachable_pub = "warn"
+rust.unused_must_use = "deny"
+rust.rust_2018_idioms = { level = "deny", priority = -1 }
+rustdoc.all = "warn"
