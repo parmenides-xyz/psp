@@ -40,7 +40,8 @@ async fn main() -> eyre::Result<()> {
     let filename = args.filename.clone();
     let report_path = args.report_path.clone();
     let config = args.as_config().await?;
-    let persist_execution_report = PersistExecutionReport::new(filename.clone(), report_path);
+    let persist_execution_report =
+        PersistExecutionReport::new(filename.clone(), report_path, args.benchmark);
 
     let prover_client = Arc::new(EnvProver::new().await);
 

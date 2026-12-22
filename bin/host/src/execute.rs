@@ -1,6 +1,6 @@
 use csv::{Writer, WriterBuilder};
 use psp_client_executor::{
-    executor::{DESERIALIZE_INPUTS, PROGRAM_EXECUTION},
+    executor::{ClientExecutor, DESERIALIZE_INPUTS, PROGRAM_EXECUTION},
     io::CommittedResult,
 };
 use psp_host_executor::ExecutionHooks;
@@ -9,7 +9,7 @@ use sp1_sdk::ExecutionReport;
 use std::{
     fs::{File, OpenOptions},
     path::PathBuf,
-    time::Duration,
+    time::{Duration, Instant},
 };
 use strum::IntoEnumIterator;
 
@@ -17,11 +17,12 @@ use strum::IntoEnumIterator;
 pub struct PersistExecutionReport {
     filename: String,
     report_path: PathBuf,
+    benchmark: bool,
 }
 
 impl PersistExecutionReport {
-    pub fn new(filename: String, report_path: PathBuf) -> Self {
-        Self { filename, report_path }
+    pub fn new(filename: String, report_path: PathBuf, benchmark: bool) -> Self {
+        Self { filename, report_path, benchmark }
     }
 
     fn write_header(&self, writer: &mut Writer<File>) -> csv::Result<()> {
@@ -71,8 +72,11 @@ impl ExecutionHooks for PersistExecutionReport {
         &self,
         result: &CommittedResult,
         execution_report: &ExecutionReport,
-        _execution_duration: Duration,
+        execution_duration: Duration,
     ) -> eyre::Result<()> {
+        if self.benchmark {
+            println!("PSP_EXECUTION {} {}", execution_duration.as_nanos(), result.results);
+        }
         println!("{}", result.results);
         println!("\nExecution report:\n{execution_report}");
 
@@ -91,6 +95,29 @@ impl ExecutionHooks for PersistExecutionReport {
 
         writer.flush()?;
 
+        Ok(())
+    }
+
+    fn on_proof_verified(
+        &self,
+        result: &CommittedResult,
+        proving_duration: Duration,
+        verification_duration: Duration,
+    ) -> eyre::Result<()> {
+        if self.benchmark {
+            println!(
+                "PSP_VERIFIED {} {} {}",
+                proving_duration.as_nanos(),
+                verification_duration.as_nanos(),
+                result.results
+            );
+
+            // Run the same executor natively after both SP1 timers have stopped.
+            let source = result.source.clone();
+            let start = Instant::now();
+            let native = ClientExecutor.execute(source)?;
+            println!("PSP_NATIVE {} {}", start.elapsed().as_nanos(), native.results);
+        }
         Ok(())
     }
 }

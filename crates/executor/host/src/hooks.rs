@@ -27,6 +27,16 @@ pub trait ExecutionHooks: Send {
         async { Ok(()) }
     }
 
+    /// Report the public output once verification and the source check succeed.
+    fn on_proof_verified(
+        &self,
+        _result: &CommittedResult,
+        _proving_duration: Duration,
+        _verification_duration: Duration,
+    ) -> eyre::Result<()> {
+        Ok(())
+    }
+
     /// Called when a program fails at any stage, so hooks can release per-program state (e.g.
     /// in-progress gauges) that the success callbacks would otherwise have cleaned up.
     fn on_program_failed(
@@ -95,6 +105,18 @@ where
         combine(
             self.0.on_proving_start(client_input).await,
             self.1.on_proving_start(client_input).await,
+        )
+    }
+
+    fn on_proof_verified(
+        &self,
+        result: &CommittedResult,
+        proving_duration: Duration,
+        verification_duration: Duration,
+    ) -> eyre::Result<()> {
+        combine(
+            self.0.on_proof_verified(result, proving_duration, verification_duration),
+            self.1.on_proof_verified(result, proving_duration, verification_duration),
         )
     }
 

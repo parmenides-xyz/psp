@@ -127,7 +127,9 @@ pub trait ProgramExecutor<C: ExecutorComponents> {
             .map_err(|err| eyre::eyre!("{err}"))?;
 
         let proving_duration = proving_start.elapsed();
+        let verification_start = Instant::now();
         client.verify(&proof, pk.verifying_key(), None)?;
+        let verification_duration = verification_start.elapsed();
 
         let result = proof.public_values.clone().read::<CommittedResult>();
 
@@ -135,6 +137,7 @@ pub trait ProgramExecutor<C: ExecutorComponents> {
             bail!("Source mismatch");
         }
 
+        hooks.on_proof_verified(&result, proving_duration, verification_duration)?;
         let proof_bytes = bincode::serialize(&proof)?;
 
         info!(duration = ?proving_duration, "Proof successfully generated!");
